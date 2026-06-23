@@ -261,6 +261,8 @@
       msgEl.textContent = '';
       msgEl.className = '';
       gameRunning = true;
+      Object.values(moleTimers).forEach(t => clearTimeout(t));
+      moleTimers = {};
       activeMoles.clear();
       holes.forEach(h => h.classList.remove('active', 'whacked'));
 
