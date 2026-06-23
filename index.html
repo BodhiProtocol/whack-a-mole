@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Whack-a-Mole — BodhiProtocol</title>
+
+  <!-- SEO -->
+  <meta name="description" content="Whack-a-Mole browser game. Kid and Adult modes. No install, works offline, zero dependencies — just open and play!" />
+  <meta name="author" content="BodhiProtocol" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Whack-a-Mole — BodhiProtocol" />
+  <meta property="og:description" content="Classic Whack-a-Mole in your browser. Kid and Adult modes. No install, works offline." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://bodhiprotocol.github.io/whack-a-mole/" />
+  <meta property="og:image" content="https://bodhiprotocol.github.io/whack-a-mole/assets/preview.svg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Whack-a-Mole — BodhiProtocol" />
+  <meta name="twitter:description" content="Classic Whack-a-Mole in your browser. Kid and Adult modes. No install, works offline." />
+  <meta name="twitter:image" content="https://bodhiprotocol.github.io/whack-a-mole/assets/preview.svg" />
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦔</text></svg>" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f0ebe3;
+      --surface: #ffffff;
+      --border: #d4c9b8;
+      --text-primary: #2c1a0e;
+      --text-secondary: #7a6352;
+      --accent: #1D9E75;
+      --hole: #6b3f1f;
+      --hole-rim: #4a2a0f;
+      --radius: 8px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1a1410;
+        --surface: #242018;
+        --border: #3a3028;
+        --text-primary: #f0e8d8;
+        --text-secondary: #9a8a72;
+        --hole: #5a3518;
+        --hole-rim: #3a2008;
+      }
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text-primary);
+      font-family: system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      gap: 1rem;
+    }
+
+    h1 { font-size: 1.6rem; font-weight: 700; letter-spacing: -0.02em; }
+
+    /* Mode toggle */
+    #modeToggle { display: flex; gap: 8px; }
+    #modeToggle button {
+      background: var(--surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 6px 18px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    #modeToggle button:hover { background: var(--border); }
+    #modeToggle button.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* HUD */
+    #hud {
+      display: flex;
+      gap: 2rem;
+      font-size: 15px;
+      color: var(--text-secondary);
+    }
+    #hud b { color: var(--text-primary); font-family: monospace; font-size: 16px; }
+
+    /* Grid */
+    #grid {
+      display: grid;
+      grid-template-columns: repeat(3, 100px);
+      gap: 14px;
+    }
+
+    .hole {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: var(--hole);
+      border: 4px solid var(--hole-rim);
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .mole {
+      font-size: 58px;
+      line-height: 1;
+      transform: translateY(110%);
+      transition: transform 0.12s ease-out;
+      padding-bottom: 2px;
+      pointer-events: none;
+    }
+
+    .hole.active .mole {
+      transform: translateY(0);
+    }
+
+    .hole.whacked {
+      background: #c0392b;
+      border-color: #922b21;
+    }
+
+    /* Message & buttons */
+    #msg {
+      font-size: 14px;
+      color: var(--text-secondary);
+      min-height: 1.4em;
+      text-align: center;
+    }
+
+    #msg.gameover {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    button#startBtn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius);
+      padding: 10px 32px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+    button#startBtn:hover { opacity: 0.88; }
+    button#startBtn:active { transform: scale(0.97); }
+
+    footer {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-top: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Whack-a-Mole 🦔</h1>
+
+  <div id="modeToggle">
+    <button id="btnKid" class="active">🧒 Kid</button>
+    <button id="btnAdult">⚡ Adult</button>
+  </div>
+
+  <div id="hud">
+    Score: <b id="score">0</b>
+    &nbsp;|&nbsp;
+    Time: <b id="timer">30</b>s
+  </div>
+
+  <div id="grid">
+    <div class="hole" data-i="0"><div class="mole">🦔</div></div>
+    <div class="hole" data-i="1"><div class="mole">🦔</div></div>
+    <div class="hole" data-i="2"><div class="mole">🦔</div></div>
+    <div class="hole" data-i="3"><div class="mole">🦔</div></div>
+    <div class="hole" data-i="4"><div class="mole">🦔</div></div>
+    <div class="hole" data-i="5"><div class="mole">🦔</div></div>
+    <div class="hole" data-i="6"><div class="mole">🦔</div></div>
+    <div class="hole" data-i="7"><div class="mole">🦔</div></div>
+    <div class="hole" data-i="8"><div class="mole">🦔</div></div>
+  </div>
+
+  <div id="msg">Choose a mode and press Start!</div>
+  <button id="startBtn">Start</button>
+
+  <footer>Click or tap the moles &nbsp;·&nbsp; No dependencies &nbsp;·&nbsp; Works offline</footer>
+
+  <script>
+    const MODES = {
+      kid:   { interval: 1800, duration: 1500, maxMoles: 1 },
+      adult: { interval: 900,  duration: 800,  maxMoles: 2 },
+    };
+
+    let mode = 'kid';
+    let score = 0, timeLeft = 30;
+    let gameRunning = false;
+    let spawnTimer = null, countdownTimer = null;
+    let activeMoles = new Set();
+    let moleTimers = {};
+
+    const holes     = [...document.querySelectorAll('.hole')];
+    const scoreEl   = document.getElementById('score');
+    const timerEl   = document.getElementById('timer');
+    const msgEl     = document.getElementById('msg');
+    const startBtn  = document.getElementById('startBtn');
+
+    function spawnMole() {
+      const { maxMoles, duration } = MODES[mode];
+      if (activeMoles.size >= maxMoles) return;
+
+      const available = holes.map((_,i) => i).filter(i => !activeMoles.has(i));
+      if (!available.length) return;
+
+      const idx = available[Math.floor(Math.random() * available.length)];
+      activeMoles.add(idx);
+      holes[idx].classList.add('active');
+
+      moleTimers[idx] = setTimeout(() => hideMole(idx), duration);
+    }
+
+    function hideMole(idx) {
+      clearTimeout(moleTimers[idx]);
+      activeMoles.delete(idx);
+      holes[idx].classList.remove('active');
+    }
+
+    function whack(idx) {
+      if (!gameRunning || !activeMoles.has(idx)) return;
+      hideMole(idx);
+      score++;
+      scoreEl.textContent = score;
+      holes[idx].classList.add('whacked');
+      setTimeout(() => holes[idx].classList.remove('whacked'), 180);
+    }
+
+    function startGame() {
+      score = 0;
+      timeLeft = 30;
+      scoreEl.textContent = 0;
+      timerEl.textContent = 30;
+      msgEl.textContent = '';
+      msgEl.className = '';
+      gameRunning = true;
+      activeMoles.clear();
+      holes.forEach(h => h.classList.remove('active', 'whacked'));
+
+      startBtn.textContent = 'Playing…';
+      startBtn.disabled = true;
+      document.getElementById('btnKid').disabled = true;
+      document.getElementById('btnAdult').disabled = true;
+
+      spawnMole();
+      spawnTimer = setInterval(spawnMole, MODES[mode].interval);
+
+      countdownTimer = setInterval(() => {
+        timeLeft--;
+        timerEl.textContent = timeLeft;
+        if (timeLeft <= 0) endGame();
+      }, 1000);
+    }
+
+    function endGame() {
+      clearInterval(spawnTimer);
+      clearInterval(countdownTimer);
+      gameRunning = false;
+      activeMoles.forEach(i => hideMole(i));
+
+      msgEl.textContent = `Game over! You scored ${score} 🎉`;
+      msgEl.className = 'gameover';
+      startBtn.textContent = 'Play Again';
+      startBtn.disabled = false;
+      document.getElementById('btnKid').disabled = false;
+      document.getElementById('btnAdult').disabled = false;
+    }
+
+    /* Event listeners */
+    holes.forEach((hole, idx) => {
+      hole.addEventListener('click',      () => whack(idx));
+      hole.addEventListener('touchstart', (e) => { e.preventDefault(); whack(idx); }, { passive: false });
+    });
+
+    startBtn.addEventListener('click', startGame);
+
+    document.getElementById('btnKid').addEventListener('click', () => {
+      if (gameRunning) return;
+      mode = 'kid';
+      document.getElementById('btnKid').classList.add('active');
+      document.getElementById('btnAdult').classList.remove('active');
+    });
+
+    document.getElementById('btnAdult').addEventListener('click', () => {
+      if (gameRunning) return;
+      mode = 'adult';
+      document.getElementById('btnAdult').classList.add('active');
+      document.getElementById('btnKid').classList.remove('active');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+
+  <!-- Background -->
+  <rect width="1200" height="630" fill="#111111"/>
+  <rect x="0" y="0" width="460" height="630" fill="#0d0d0d"/>
+  <rect x="458" y="0" width="2" height="630" fill="#1D9E75" opacity="0.5"/>
+
+  <!-- Branding -->
+  <text x="60" y="158" font-family="system-ui,-apple-system,sans-serif" font-size="60">🦔</text>
+  <text x="60" y="236" font-family="system-ui,-apple-system,sans-serif" font-size="48" font-weight="700" fill="#f0f0f0">Whack-a-</text>
+  <text x="60" y="294" font-family="system-ui,-apple-system,sans-serif" font-size="48" font-weight="700" fill="#1D9E75">Mole</text>
+
+  <text x="60" y="346" font-family="system-ui,-apple-system,sans-serif" font-size="18" fill="#888888">Kid &amp; Adult modes. Play instantly</text>
+  <text x="60" y="372" font-family="system-ui,-apple-system,sans-serif" font-size="18" fill="#888888">in any browser. No install needed.</text>
+
+  <!-- Pills -->
+  <rect x="60"  y="404" width="100" height="28" rx="14" fill="#1D9E75" opacity="0.15"/>
+  <text x="110" y="423" font-family="system-ui,-apple-system,sans-serif" font-size="12" fill="#1D9E75" text-anchor="middle">Kid mode</text>
+
+  <rect x="172" y="404" width="112" height="28" rx="14" fill="#1D9E75" opacity="0.15"/>
+  <text x="228" y="423" font-family="system-ui,-apple-system,sans-serif" font-size="12" fill="#1D9E75" text-anchor="middle">Adult mode</text>
+
+  <rect x="60"  y="444" width="118" height="28" rx="14" fill="#1D9E75" opacity="0.15"/>
+  <text x="119" y="463" font-family="system-ui,-apple-system,sans-serif" font-size="12" fill="#1D9E75" text-anchor="middle">Works offline</text>
+
+  <rect x="190" y="444" width="124" height="28" rx="14" fill="#1D9E75" opacity="0.15"/>
+  <text x="252" y="463" font-family="system-ui,-apple-system,sans-serif" font-size="12" fill="#1D9E75" text-anchor="middle">Mobile-friendly</text>
+
+  <!-- URL -->
+  <text x="60" y="578" font-family="monospace,system-ui" font-size="13" fill="#444444">bodhiprotocol.github.io/whack-a-mole</text>
+
+  <!-- Right panel -->
+  <!-- Mode buttons -->
+  <rect x="510" y="60" width="90" height="32" rx="8" fill="#1D9E75"/>
+  <text x="555" y="81" font-family="system-ui,-apple-system,sans-serif" font-size="14" fill="#ffffff" text-anchor="middle">🧒 Kid</text>
+  <rect x="612" y="60" width="100" height="32" rx="8" fill="#242424" stroke="#333" stroke-width="1"/>
+  <text x="662" y="81" font-family="system-ui,-apple-system,sans-serif" font-size="14" fill="#9a9a9a" text-anchor="middle">⚡ Adult</text>
+
+  <!-- HUD -->
+  <text x="740" y="81" font-family="system-ui,-apple-system,sans-serif" font-size="14" fill="#666666">Score: </text>
+  <text x="793" y="81" font-family="monospace" font-size="14" font-weight="700" fill="#f0f0f0">5</text>
+  <text x="830" y="81" font-family="system-ui,-apple-system,sans-serif" font-size="14" fill="#666666">Time: </text>
+  <text x="876" y="81" font-family="monospace" font-size="14" font-weight="700" fill="#f0f0f0">18s</text>
+
+  <!-- 3x3 grid of holes -->
+  <!-- Row 1 -->
+  <!-- Hole 0 - empty -->
+  <circle cx="580" cy="195" r="52" fill="#5a3518" stroke="#3a2008" stroke-width="4"/>
+  <!-- Hole 1 - mole UP -->
+  <circle cx="710" cy="195" r="52" fill="#5a3518" stroke="#3a2008" stroke-width="4"/>
+  <text x="710" y="218" font-family="system-ui,-apple-system,sans-serif" font-size="52" text-anchor="middle">🦔</text>
+  <!-- Hole 2 - empty -->
+  <circle cx="840" cy="195" r="52" fill="#5a3518" stroke="#3a2008" stroke-width="4"/>
+
+  <!-- Row 2 -->
+  <!-- Hole 3 - mole UP -->
+  <circle cx="580" cy="335" r="52" fill="#5a3518" stroke="#3a2008" stroke-width="4"/>
+  <text x="580" y="358" font-family="system-ui,-apple-system,sans-serif" font-size="52" text-anchor="middle">🦔</text>
+  <!-- Hole 4 - empty -->
+  <circle cx="710" cy="335" r="52" fill="#5a3518" stroke="#3a2008" stroke-width="4"/>
+  <!-- Hole 5 - empty -->
+  <circle cx="840" cy="335" r="52" fill="#5a3518" stroke="#3a2008" stroke-width="4"/>
+
+  <!-- Row 3 -->
+  <!-- Hole 6 - empty -->
+  <circle cx="580" cy="475" r="52" fill="#5a3518" stroke="#3a2008" stroke-width="4"/>
+  <!-- Hole 7 - empty -->
+  <circle cx="710" cy="475" r="52" fill="#5a3518" stroke="#3a2008" stroke-width="4"/>
+  <!-- Hole 8 - mole UP (whacked - red) -->
+  <circle cx="840" cy="475" r="52" fill="#c0392b" stroke="#922b21" stroke-width="4"/>
+  <text x="840" y="498" font-family="system-ui,-apple-system,sans-serif" font-size="52" text-anchor="middle">🦔</text>
+
+  <!-- Start button -->
+  <rect x="660" y="548" width="120" height="38" rx="8" fill="#1D9E75"/>
+  <text x="720" y="572" font-family="system-ui,-apple-system,sans-serif" font-size="15" font-weight="600" fill="#ffffff" text-anchor="middle">Playing…</text>
+
+  <!-- Watermark -->
+  <text x="1188" y="622" font-family="system-ui,-apple-system,sans-serif" font-size="11" fill="#333333" text-anchor="end">github.com/BodhiProtocol/whack-a-mole</text>
+
+</svg>
