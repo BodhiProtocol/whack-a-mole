@@ -1,0 +1,11 @@
+{
+  "name": "Whack-a-Mole — BodhiProtocol",
+  "short_name": "Whack!",
+  "description": "Classic Whack-a-Mole. Kids & Adult modes.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f5f5f5",
+  "theme_color": "#7c3aed",
+  "orientation": "portrait",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
